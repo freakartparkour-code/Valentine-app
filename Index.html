@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>હિમાંગી માટે ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #1e0033, #4b0082);
+  overflow: hidden;
+  color: white;
+}
+
+/* Glowing name */
+h1 {
+  text-shadow: 0 0 20px #ff4b6e, 0 0 40px #ff4b6e;
+}
+
+/* Card */
+.card {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 450px;
+  box-shadow: 0 0 40px rgba(255, 75, 110, 0.5);
+}
+
+/* Buttons */
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yes {
+  background: #ff4b6e;
+  color: white;
+}
+
+#no {
+  background: gray;
+  color: white;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 4s linear forwards;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-300px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="content">
+<h1>હિમાંગી 💖</h1>
+<p id="typing"></p>
+<button onclick="nextStep()">આગળ વાંચો 💌</button>
+</div>
+
+<script>
+
+/* Typing Effect */
+const text = "હિમાંગી તને ખોટું ના લાગે તો એક વાત કેવી હતી...";
+let index = 0;
+function typeEffect() {
+  if (index < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(index);
+    index++;
+    setTimeout(typeEffect, 50);
+  }
+}
+typeEffect();
+
+function nextStep() {
+  document.getElementById("content").innerHTML = `
+  <h1>હિમાંગી 💖</h1>
+  <p>હિમાંગી મારે તને આ વાત ક્યારની પણ કરવી હતી...</p>
+  <p>પણ મને મોકો નતો મળતો કેવાનો અને મારી હિમ્મત પણ નતી થતી...</p>
+  <p>એ માટે મેં આ સોફ્ટવેર બનાવ્યું જેથી હું તને આ કહી શકું...</p>
+  <p style="font-weight:bold; font-size:18px;">
+  હિમાંગી તારે મારાથી બોલવું છે? 💕
+  </p>
+  <button id="yes" onclick="yesAnswer()">હા 💖</button>
+  <button id="no" onclick="noAnswer()">ના 🙈</button>
+  `;
+}
+
+function yesAnswer() {
+  document.getElementById("content").innerHTML = `
+  <h1>હિમાંગી 💖</h1>
+  <p style="font-size:20px;">
+  તું હા કહી એ માટે દિલથી આભાર…  
+  હવે મને તારી સાથે વાત કરવાની રાહ છે 😊✨
+  </p>
+  `;
+  fireworks();
+}
+
+function noAnswer() {
+  alert("ઓકે 😊 કોઈ દબાણ નથી… તું ખાસ છે એ હકીકત બદલાતી નથી 💖");
+}
+
+/* Fireworks Hearts */
+function fireworks() {
+  for (let i = 0; i < 30; i++) {
+    const heart = document.createElement("div");
+    heart.innerHTML = "💖";
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = Math.random() * 100 + "vh";
+    heart.style.fontSize = Math.random() * 20 + 20 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 4000);
+  }
+}
+
+</script>
+
+</body>
+</html>
